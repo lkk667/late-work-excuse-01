@@ -9,8 +9,15 @@ owning the lateness with mock formality.
 
 LINE = "My alarm and I had a mutual agreement, and it chose violence, so here I am, fashionably late and entirely blameless."
 
-assert 1 <= len(LINE) <= 120, f"entry must be 1-120 chars, got {len(LINE)}"
-assert LINE.strip(), "entry must not be only whitespace"
+def validate(line: str) -> None:
+    """Check the entry against the competition gate (1-120 chars, not only whitespace)."""
+    if not 1 <= len(line) <= 120:
+        raise ValueError(f"entry must be 1-120 chars, got {len(line)}")
+    if not line.strip():
+        raise ValueError("entry must not be only whitespace")
+
+
+validate(LINE)
 
 with open("/output/entry.txt", "w", encoding="utf-8", newline="") as f:
     f.write(LINE)
